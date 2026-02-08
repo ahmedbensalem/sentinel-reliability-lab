@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentinel Reliability Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Reliability Command Center</p>
+          <h1>Sentinel Lab</h1>
+        </div>
+        <article class="index-card">
+          <span>Reliability Index</span>
+          <strong id="reliabilityIndex">--</strong>
+          <small id="generatedAt"></small>
+        </article>
+      </header>
+
+      <section class="grid" id="serviceGrid"></section>
+
+      <section class="panels">
+        <article class="panel">
+          <h2>Incident Feed</h2>
+          <ul id="incidentList"></ul>
+        </article>
+        <article class="panel">
+          <h2>Latency Snapshot</h2>
+          <canvas id="latencyCanvas" width="460" height="300"></canvas>
+        </article>
+      </section>
+    </main>
+
+    <template id="serviceTemplate">
+      <article class="service">
+        <header>
+          <h3></h3>
+          <span class="tier"></span>
+        </header>
+        <dl>
+          <div><dt>p95 latency</dt><dd class="latency"></dd></div>
+          <div><dt>Error rate</dt><dd class="errors"></dd></div>
+          <div><dt>Saturation</dt><dd class="saturation"></dd></div>
+          <div><dt>Throughput</dt><dd class="throughput"></dd></div>
+        </dl>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
